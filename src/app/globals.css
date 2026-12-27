@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-outfit), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --surface-page: #eef2f8;
+  --surface-card: #ffffff;
+  --surface-subtle: #e5ebf5;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --pokedex-crimson: #dc2626;
+  --pokedex-sapphire: #2563eb;
+  --pokedex-grid-dot: rgba(37, 99, 235, 0.08);
+  --pokedex-radial-a: rgba(220, 38, 38, 0.06);
+  --pokedex-radial-b: rgba(37, 99, 235, 0.07);
+}
+
+.dark {
+  --surface-page: #080e1c;
+  --surface-card: #10192d;
+  --surface-subtle: #16223b;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #94a3b8;
+  --pokedex-crimson: #ef4444;
+  --pokedex-sapphire: #3b82f6;
+  --pokedex-grid-dot: rgba(148, 163, 184, 0.08);
+  --pokedex-radial-a: rgba(239, 68, 68, 0.09);
+  --pokedex-radial-b: rgba(37, 99, 235, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-page);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 12% -5%, var(--pokedex-radial-a), transparent 60%),
+    radial-gradient(ellipse 75% 45% at 90% -8%, var(--pokedex-radial-b), transparent 62%),
+    radial-gradient(var(--pokedex-grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Signature Pokédex lens glow */
+.pokedex-lens {
+  background: radial-gradient(circle at 32% 28%, #bae6fd 0%, #38bdf8 34%, #2563eb 74%, #1d4ed8 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    0 0 0 2.5px rgba(255, 255, 255, 0.92),
+    0 2px 10px rgba(37, 99, 235, 0.45);
+}
+
+.dark .pokedex-lens {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 0 0 2.5px rgba(226, 232, 240, 0.85),
+    0 0 16px rgba(56, 189, 248, 0.5);
+}
+
+/* Subtle diagonal Pokédex stripe surface */
+.pokedex-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(148, 163, 184, 0.045) 10px,
+    rgba(148, 163, 184, 0.045) 11px
+  );
+}
+
+@keyframes capturePop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.03);
+  }
+  65% {
+    transform: scale(0.99);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pokeballSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(-22deg) scale(1.24);
+  }
+  70% {
+    transform: rotate(14deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes captureRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-capture-pop {
+  animation: capturePop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-pokeball-spin {
+  animation: pokeballSpin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-capture-ring {
+  animation: captureRing 0.55s ease-out;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.24s ease-out both;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
 }
